@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X to Slack & Notion - 詳細設定</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>X to Slack & Notion</h1>
+      <p class="subtitle">詳細設定</p>
+    </header>
+    
+    <main class="main-content">
+      <section class="section">
+        <h2 class="section-title">
+          <span class="icon">🔔</span>
+          Slack設定
+        </h2>
+        <div class="card">
+          <div class="form-group">
+            <label for="slackWebhookUrl">
+              Webhook URL <span class="required">*</span>
+            </label>
+            <input 
+              type="password" 
+              id="slackWebhookUrl" 
+              placeholder="https://hooks.slack.com/services/..."
+              autocomplete="off"
+            >
+            <p class="help-text">
+              Slackの「Incoming Webhooks」から取得したURLを入力してください。
+              <a href="https://api.slack.com/messaging/webhooks" target="_blank" rel="noopener">詳細はこちら</a>
+            </p>
+          </div>
+        </div>
+      </section>
+      
+      <section class="section">
+        <h2 class="section-title">
+          <span class="icon">📝</span>
+          Notion設定
+        </h2>
+        <div class="card">
+          <div class="form-group">
+            <label for="notionApiKey">
+              API Key (Integration Token) <span class="required">*</span>
+            </label>
+            <input 
+              type="password" 
+              id="notionApiKey" 
+              placeholder="ntn_..."
+              autocomplete="off"
+            >
+            <p class="help-text">
+              Notionの「My integrations」から作成したトークンを入力してください。
+              <a href="https://www.notion.so/my-integrations" target="_blank" rel="noopener">トークンを取得</a>
+            </p>
+          </div>
+          
+          <div class="form-group">
+            <label for="notionDatabaseId">
+              Database ID <span class="required">*</span>
+            </label>
+            <input 
+              type="text" 
+              id="notionDatabaseId" 
+              placeholder="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+              autocomplete="off"
+            >
+            <p class="help-text">
+              保存先データベースのIDを入力してください。URLの「?」の前の32文字です。
+            </p>
+          </div>
+          
+          <div class="info-box">
+            <strong>⚠️ 重要：</strong> NotionデータベースにIntegrationを接続する必要があります。<br>
+            データベース右上の「...」→「接続」から作成したIntegrationを選択してください。<br>
+            <small>※ プライベートなデータベースでも問題なく動作します</small>
+          </div>
+          
+          <details class="accordion">
+            <summary class="accordion-title">推奨されるデータベース構造</summary>
+            <div class="accordion-content">
+              <p>以下のプロパティを持つデータベースを作成することをお勧めします：</p>
+              <ul>
+                <li><strong>Name</strong> (タイトル) - 投稿の最初の50文字</li>
+                <li><strong>本文</strong> (テキスト) - 投稿の全文</li>
+                <li><strong>URL</strong> (URL) - 投稿へのリンク</li>
+                <li><strong>投稿者</strong> (テキスト) - ユーザー名とハンドル</li>
+                <li><strong>投稿日時</strong> (日付) - 投稿された日時</li>
+                <li><strong>取得日時</strong> (日付) - 保存した日時</li>
+              </ul>
+              <p class="note">※ プロパティ名は自由に変更できますが、プロパティの型は合わせる必要があります。</p>
+              <p class="note">※ NotionのUI上では「テキスト」と表示されますが、これがAPI上の「rich_text」型に対応します。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+      
+      <section class="section">
+        <h2 class="section-title">
+          <span class="icon">⚙️</span>
+          送信オプション
+        </h2>
+        <div class="card">
+          <div class="checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="includeUserInfo" checked>
+              <div class="checkbox-content">
+                <span class="checkbox-title">投稿者情報を含める</span>
+                <span class="checkbox-description">ユーザー名とハンドル（@...）を送信します</span>
+              </div>
+            </label>
+            
+            <label class="checkbox-label">
+              <input type="checkbox" id="includeDate" checked>
+              <div class="checkbox-content">
+                <span class="checkbox-title">投稿日時を含める</span>
+                <span class="checkbox-description">投稿がいつ作成されたかを送信します</span>
+              </div>
+            </label>
+            
+            <label class="checkbox-label">
+              <input type="checkbox" id="includeUrl" checked>
+              <div class="checkbox-content">
+                <span class="checkbox-title">投稿URLを含める</span>
+                <span class="checkbox-description">Xの投稿へのリンクを送信します</span>
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+      
+      <div class="button-group">
+        <button id="saveButton" class="btn btn-primary">設定を保存</button>
+        <button id="testButton" class="btn btn-secondary">接続テスト</button>
+        <button id="resetButton" class="btn btn-danger">設定をリセット</button>
+      </div>
+      
+      <div id="message" class="message"></div>
+    </main>
+    
+    <footer class="footer">
+      <p>&copy; 2024 X to Slack & Notion</p>
+      <p class="version">Version 1.0.0</p>
+    </footer>
+  </div>
+  
+  <script src="options.js"></script>
+</body>
+</html>

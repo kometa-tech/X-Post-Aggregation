@@ -1,0 +1,79 @@
+/* X（Twitter）ページに挿入するアイコンのスタイル */
+
+.x-notion-slack-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.x-notion-slack-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34.75px;
+  height: 34.75px;
+  border-radius: 9999px;
+  cursor: pointer;
+  color: rgb(83, 100, 113);
+  transition: background-color 0.2s, color 0.2s;
+  user-select: none;
+}
+
+.x-notion-slack-icon:hover {
+  background-color: rgba(29, 155, 240, 0.1);
+  color: rgb(29, 155, 240);
+}
+
+.x-notion-slack-icon:active {
+  background-color: rgba(29, 155, 240, 0.2);
+}
+
+.x-notion-slack-icon svg {
+  width: 18.75px;
+  height: 18.75px;
+}
+
+/* 通知スタイル */
+.x-notion-slack-notification {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  padding: 16px 24px;
+  border-radius: 8px;
+  background-color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 10000;
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s, transform 0.3s;
+  max-width: 400px;
+}
+
+.x-notion-slack-notification.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.x-notion-slack-notification.success {
+  border-left: 4px solid #00ba7c;
+  color: #00ba7c;
+}
+
+.x-notion-slack-notification.error {
+  border-left: 4px solid #f4212e;
+  color: #f4212e;
+}
+
+/* ダークモード対応 */
+@media (prefers-color-scheme: dark) {
+  .x-notion-slack-icon {
+    color: rgb(139, 152, 165);
+  }
+  
+  .x-notion-slack-notification {
+    background-color: rgb(32, 35, 39);
+    color: rgb(231, 233, 234);
+  }
+}

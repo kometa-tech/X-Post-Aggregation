@@ -1,0 +1,29 @@
+# OS生成ファイル
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# エディタ設定
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 一時ファイル
+*.log
+*.tmp
+.cache/
+
+# アセット生成フォルダ（ビルドツールを使う場合）
+dist/
+build/
+
+# パッケージファイル
+*.zip
+*.crx
+*.pem
+
+# 環境変数（本来は拡張機能では使わないが、念のため）
+.env
+.env.local
