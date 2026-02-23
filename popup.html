@@ -31,12 +31,20 @@
             Slack Webhook URL
             <span class="help-icon" title="SlackのIncoming Webhook URLを入力してください">?</span>
           </label>
-          <input 
-            type="password" 
-            id="slackWebhookUrl" 
-            placeholder="https://hooks.slack.com/services/..."
-            autocomplete="off"
-          >
+          <div class="input-with-toggle">
+            <input 
+              type="password" 
+              id="slackWebhookUrl" 
+              placeholder="https://hooks.slack.com/services/..."
+              autocomplete="off"
+            >
+            <button type="button" class="toggle-visibility" data-target="slackWebhookUrl" aria-label="表示切替">
+              <svg class="eye-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </button>
+          </div>
         </div>
         
         <div class="form-group">
@@ -44,12 +52,20 @@
             Notion API Key
             <span class="help-icon" title="NotionのIntegration Tokenを入力してください">?</span>
           </label>
-          <input 
-            type="password" 
-            id="notionApiKey" 
-            placeholder="ntn_..."
-            autocomplete="off"
-          >
+          <div class="input-with-toggle">
+            <input 
+              type="password" 
+              id="notionApiKey" 
+              placeholder="ntn_..."
+              autocomplete="off"
+            >
+            <button type="button" class="toggle-visibility" data-target="notionApiKey" aria-label="表示切替">
+              <svg class="eye-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </button>
+          </div>
         </div>
         
         <div class="form-group">

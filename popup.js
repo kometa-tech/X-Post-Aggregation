@@ -129,17 +129,22 @@ document.addEventListener('DOMContentLoaded', async () => {
       });
       
       if (response.success) {
-        let successMsg = '接続テスト成功: ';
         const results = [];
-        if (response.results.slack) results.push('Slack');
-        if (response.results.notion) results.push('Notion');
-        successMsg += results.join('、');
+        if (response.results.slack) results.push('✓ Slack');
+        if (response.results.notion) results.push('✓ Notion');
+        
+        let successMsg = '接続テスト成功\n\n';
+        if (results.length > 0) {
+          successMsg += results.join('\n') + '\n\n送信完了しました';
+        } else {
+          successMsg += '送信先が設定されていません';
+        }
         showMessage(successMsg, 'success');
       } else {
-        showMessage('接続テスト失敗: ' + response.error, 'error');
+        showMessage('接続テスト失敗\n\n' + response.error, 'error');
       }
     } catch (error) {
-      showMessage('接続テストエラー: ' + error.message, 'error');
+      showMessage('接続テストエラー\n\n' + error.message, 'error');
     } finally {
       testButton.disabled = false;
       testButton.textContent = '接続テスト';
@@ -169,6 +174,22 @@ document.addEventListener('DOMContentLoaded', async () => {
    （データベース右上の「...」→「接続」→作成したインテグレーション）
     `;
     alert(helpText.trim());
+  });
+  
+  // パスワード表示/非表示トグル
+  document.querySelectorAll('.toggle-visibility').forEach(button => {
+    button.addEventListener('click', () => {
+      const targetId = button.getAttribute('data-target');
+      const input = document.getElementById(targetId);
+      
+      if (input.type === 'password') {
+        input.type = 'text';
+        button.classList.add('visible');
+      } else {
+        input.type = 'password';
+        button.classList.remove('visible');
+      }
+    });
   });
 });
 

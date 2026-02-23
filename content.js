@@ -79,10 +79,18 @@ function handleIconClick(event, article) {
     }
     
     if (response && response.success) {
-      showNotification('SlackとNotionに保存しました', 'success');
-      // アイコンを一時的に緑色に変更
+      const results = [];
+      if (response.results.slack) results.push('Slack');
+      if (response.results.notion) results.push('Notion');
+      
+      let message = '保存完了';
+      if (results.length > 0) {
+        message = results.join(' と ') + ' に保存しました';
+      }
+      
+      showNotification(message, 'success');
       const icon = event.currentTarget;
-      icon.style.color = '#00ba7c';
+      icon.style.color = '#1a1a1a';
       setTimeout(() => {
         icon.style.color = '';
       }, 2000);
@@ -143,47 +151,54 @@ function insertIcon(article) {
     return;
   }
   
-  // ブックマークボタンを探す（複数の方法で試行）
-  let bookmarkButton = null;
+  // ブックマークボタンの親要素（ラッパー）を探す
+  let bookmarkWrapper = null;
   
-  // 方法1: data-testidで直接探す
-  bookmarkButton = actionBar.querySelector('[data-testid="bookmark"]')?.parentElement;
-  if (!bookmarkButton) {
-    bookmarkButton = actionBar.querySelector('[data-testid="removeBookmark"]')?.parentElement;
-  }
-  
-  // 方法2: aria-labelで探す
-  if (!bookmarkButton) {
-    const buttons = actionBar.querySelectorAll('[role="button"]');
-    bookmarkButton = Array.from(buttons).find(btn => {
-      const ariaLabel = btn.getAttribute('aria-label');
-      return ariaLabel && (ariaLabel.includes('ブックマーク') || ariaLabel.includes('Bookmark'));
-    });
-  }
-  
-  // 方法3: 最後のボタン要素を使用（ブックマークは通常最後）
-  if (!bookmarkButton) {
-    const allButtons = actionBar.querySelectorAll('[role="button"]');
-    if (allButtons.length > 0) {
-      bookmarkButton = allButtons[allButtons.length - 1].parentElement;
+  // 方法1: data-testidで探す
+  const bookmarkIcon = actionBar.querySelector('[data-testid="bookmark"]') || actionBar.querySelector('[data-testid="removeBookmark"]');
+  if (bookmarkIcon) {
+    // アイコンの親のボタン要素、さらにその親のラッパーを取得
+    const button = bookmarkIcon.closest('[role="button"]');
+    if (button) {
+      bookmarkWrapper = button.parentElement;
     }
   }
   
-  if (!bookmarkButton) {
+  // 方法2: aria-labelで探す
+  if (!bookmarkWrapper) {
+    const buttons = actionBar.querySelectorAll('[role="button"]');
+    for (const btn of buttons) {
+      const ariaLabel = btn.getAttribute('aria-label');
+      if (ariaLabel && (ariaLabel.includes('ブックマーク') || ariaLabel.includes('Bookmark'))) {
+        bookmarkWrapper = btn.parentElement;
+        break;
+      }
+    }
+  }
+  
+  // 方法3: 最後の子要素を使用（ブックマークは通常最後）
+  if (!bookmarkWrapper) {
+    const children = actionBar.children;
+    if (children.length > 0) {
+      bookmarkWrapper = children[children.length - 1];
+    }
+  }
+  
+  if (!bookmarkWrapper) {
     console.log('ブックマークボタンが見つかりませんでした');
     return;
   }
   
-  // アイコンボタンを作成
-  const iconButton = document.createElement('div');
-  iconButton.className = 'x-notion-slack-icon-wrapper';
-  iconButton.innerHTML = `
-    <div class="x-notion-slack-icon" role="button" tabindex="0" aria-label="SlackとNotionに保存" title="SlackとNotionに保存">
+  // アイコンボタンを作成（ブックマークと同じ構造で）
+  const iconWrapper = document.createElement('div');
+  iconWrapper.className = 'x-notion-slack-icon-wrapper';
+  iconWrapper.innerHTML = `
+    <div class="x-notion-slack-icon" role="button" tabindex="0" aria-label="Slack・Notionに保存" title="Slack・Notionに保存">
       ${ICON_SVG}
     </div>
   `;
   
-  const icon = iconButton.querySelector('.x-notion-slack-icon');
+  const icon = iconWrapper.querySelector('.x-notion-slack-icon');
   icon.addEventListener('click', (e) => handleIconClick(e, article));
   
   // キーボードアクセシビリティ
@@ -194,8 +209,8 @@ function insertIcon(article) {
     }
   });
   
-  // ブックマークボタンの左側に挿入
-  bookmarkButton.parentNode.insertBefore(iconButton, bookmarkButton);
+  // ブックマークボタンの直前（左側）に挿入
+  bookmarkWrapper.parentNode.insertBefore(iconWrapper, bookmarkWrapper);
   console.log('アイコンを挿入しました');
 }
 

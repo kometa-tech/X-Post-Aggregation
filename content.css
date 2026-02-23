@@ -20,12 +20,12 @@
 }
 
 .x-notion-slack-icon:hover {
-  background-color: rgba(29, 155, 240, 0.1);
-  color: rgb(29, 155, 240);
+  background-color: rgba(0, 0, 0, 0.05);
+  color: rgb(15, 20, 25);
 }
 
 .x-notion-slack-icon:active {
-  background-color: rgba(29, 155, 240, 0.2);
+  background-color: rgba(0, 0, 0, 0.1);
 }
 
 .x-notion-slack-icon svg {
@@ -38,17 +38,18 @@
   position: fixed;
   bottom: 24px;
   right: 24px;
-  padding: 16px 24px;
-  border-radius: 8px;
+  padding: 14px 20px;
+  border-radius: 6px;
   background-color: white;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
   z-index: 10000;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
   opacity: 0;
   transform: translateY(10px);
-  transition: opacity 0.3s, transform 0.3s;
-  max-width: 400px;
+  transition: opacity 0.25s, transform 0.25s;
+  max-width: 380px;
+  border: 1px solid #e5e5e5;
 }
 
 .x-notion-slack-notification.show {
@@ -57,13 +58,13 @@
 }
 
 .x-notion-slack-notification.success {
-  border-left: 4px solid #00ba7c;
-  color: #00ba7c;
+  border-left: 3px solid #1a1a1a;
+  color: #1a1a1a;
 }
 
 .x-notion-slack-notification.error {
-  border-left: 4px solid #f4212e;
-  color: #f4212e;
+  border-left: 3px solid #dc2626;
+  color: #dc2626;
 }
 
 /* ダークモード対応 */
@@ -72,8 +73,26 @@
     color: rgb(139, 152, 165);
   }
   
+  .x-notion-slack-icon:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: rgb(231, 233, 234);
+  }
+  
+  .x-notion-slack-icon:active {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+  
   .x-notion-slack-notification {
     background-color: rgb(32, 35, 39);
     color: rgb(231, 233, 234);
+    border-color: rgb(56, 68, 77);
+  }
+  
+  .x-notion-slack-notification.success {
+    border-left-color: rgb(231, 233, 234);
+  }
+  
+  .x-notion-slack-notification.error {
+    border-left-color: #ef4444;
   }
 }
